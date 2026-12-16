@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% from "_makrolar.html" import csrf, avatar, rozetler with context %}
+{% block title %}{{ t('verify.baslik') }} | {{ t('app.ad') }}{% endblock %}
+
+{% block content %}
+{% set u = g.user %}
+{% set tamam = u['email_verified'] and u['phone_verified'] and u['tc_verified'] and u['photo'] %}
+
+<section class="sayfa-baslik">
+    <h1>{{ t('verify.baslik') }}</h1>
+    <p class="muted">{{ t('verify.alt') }}</p>
+    {% if tamam %}
+        <p><span class="rozet rozet-tam">{{ ikon('check') }} {{ t('rozet.tam') }}</span></p>
+    {% endif %}
+</section>
+
+{% if demo_modu %}
+<div class="kart uyari-kart">
+    <strong>{{ ikon('bilgi') }} {{ t('verify.demo_baslik') }}</strong>
+    <p>{{ t('verify.demo_aciklama') }}</p>
+</div>
+{% endif %}
+
+<div class="kart-izgara">
+
+    {# --- Profil fotografi --- #}
+    <section class="kart">
+        <h3>{{ ikon('camera') }} {{ t('verify.foto') }}
+            {% if u['photo'] %}<span class="durum durum-accepted">{{ ikon('check') }} {{ t('verify.tamam') }}</span>{% else %}<span class="durum durum-pending">{{ t('verify.eksik') }}</span>{% endif %}
+        </h3>
+        {% if u['photo'] %}
+            <p>{{ avatar(u, '', 'lg') }}</p>
+        {% endif %}
+        <p class="muted">{{ t('verify.foto_aciklama') }}</p>
+        {% if yuz_kontrolu %}<p class="muted kucuk">{{ ikon('search') }} {{ t('verify.foto_yuz') }}</p>{% endif %}
+        <a class="btn btn-cerceve" href="{{ url_for('edit_profile') }}">{{ t('verify.foto_degistir') }}</a>
+    </section>
+
+    {# --- E-posta --- #}
+    <section class="kart">
+        <h3>{{ ikon('mail') }} {{ t('verify.eposta') }}
+            {% if u['email_verified'] %}<span class="durum durum-accepted">{{ ikon('check') }} {{ t('verify.tamam') }}</span>{% else %}<span class="durum durum-pending">{{ t('verify.eksik') }}</span>{% endif %}
+        </h3>
+        <p class="muted">{{ u['email'] }}</p>
+        {% if not u['email_verified'] %}
+            <form method="post" action="{{ url_for('verify_email_send') }}">
+                {{ csrf() }}
+                <button class="btn btn-cerceve" type="submit">{{ t('verify.kod_gonder') }}</button>
+            </form>
+            <form method="post" action="{{ url_for('verify_email_confirm') }}" class="kod-formu">
+                {{ csrf() }}
+                <label for="kod-eposta">{{ t('verify.kod') }}</label>
+                <input id="kod-eposta" name="kod" type="text" inputmode="numeric" pattern="\d{6}"
+                       maxlength="6" autocomplete="one-time-code" required placeholder="123456">
+                <button class="btn" type="submit">{{ t('verify.dogrula') }}</button>
+            </form>
+        {% endif %}
+    </section>
+
+    {# --- Telefon --- #}
+    <section class="kart">
+        <h3>{{ ikon('phone') }} {{ t('verify.telefon') }}
+            {% if u['phone_verified'] %}<span class="durum durum-accepted">{{ ikon('check') }} {{ t('verify.tamam') }}</span>{% else %}<span class="durum durum-pending">{{ t('verify.eksik') }}</span>{% endif %}
+        </h3>
+        {% if u['phone_verified'] %}
+            <p class="muted">{{ telefon_gizli }}</p>
+        {% else %}
+            <form method="post" action="{{ url_for('verify_phone_send') }}">
+                {{ csrf() }}
+                <label for="phone">{{ t('verify.telefon_no') }}</label>
+                <input id="phone" name="phone" type="tel" inputmode="tel" required
+                       placeholder="05XX XXX XX XX" autocomplete="tel">
+                <button class="btn btn-cerceve" type="submit">{{ t('verify.kod_gonder') }}</button>
+            </form>
+            <form method="post" action="{{ url_for('verify_phone_confirm') }}" class="kod-formu">
+                {{ csrf() }}
+                <label for="kod-telefon">{{ t('verify.kod') }}</label>
+                <input id="kod-telefon" name="kod" type="text" inputmode="numeric" pattern="\d{6}"
+                       maxlength="6" autocomplete="one-time-code" required placeholder="123456">
+                <button class="btn" type="submit">{{ t('verify.dogrula') }}</button>
+            </form>
+        {% endif %}
+    </section>
+
+    {# --- T.C. kimlik --- #}
+    <section class="kart">
+        <h3>{{ ikon('id') }} {{ t('verify.kimlik') }}
+            {% if u['tc_verified'] %}<span class="durum durum-accepted">{{ ikon('check') }} {{ t('verify.tamam') }}</span>{% else %}<span class="durum durum-pending">{{ t('verify.eksik') }}</span>{% endif %}
+        </h3>
+        {% if not u['tc_verified'] %}
+            <form method="post" action="{{ url_for('verify_kimlik') }}" autocomplete="off">
+                {{ csrf() }}
+                <label for="tc">{{ t('verify.kimlik_no') }}</label>
+                <input id="tc" name="tc" type="password" inputmode="numeric" pattern="\d{11}"
+                       maxlength="11" required autocomplete="off">
+                <button class="btn" type="submit">{{ t('verify.kimlik_kaydet') }}</button>
+            </form>
+        {% endif %}
+        <p class="muted kucuk">{{ ikon('lock') }} {{ t('verify.kimlik_gizlilik') }}</p>
+        <p class="muted kucuk">{{ ikon('bilgi') }} {{ t('verify.kimlik_sinir') }}</p>
+    </section>
+</div>
+{% endblock %}

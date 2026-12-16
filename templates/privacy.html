@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}{{ t('footer.gizlilik') }} | {{ t('app.ad') }}{% endblock %}
+
+{% block content %}
+<section class="sayfa-baslik">
+    <h1>{{ t('footer.gizlilik') }}</h1>
+    <p class="muted">{{ t('gizlilik.not') }}</p>
+</section>
+
+{% if dil == 'tr' %}
+<section class="kart">
+    <h2>1. Veri sorumlusu</h2>
+    <p>Birlikte Keşfet, Sivas Cumhuriyet Üniversitesi Programlama Dilleri dersi kapsamında geliştirilen bir dönem projesidir. Kişisel verilerin işlenmesinden proje ekibi sorumludur. İletişim: <strong>{{ config.KVKK_ILETISIM }}</strong></p>
+</section>
+
+<section class="kart">
+    <h2>2. Hangi verilerini işliyoruz?</h2>
+    <ul>
+        <li><strong>Hesap bilgileri:</strong> kullanıcı adı, e-posta adresi, şifre (yalnızca geri döndürülemeyen özet olarak).</li>
+        <li><strong>Profil bilgileri:</strong> yaş, şehir, ilgi alanları, konuşulan diller, hakkında yazısı ve profil fotoğrafı.</li>
+        <li><strong>Doğrulama bilgileri:</strong> telefon numarası ve doğrulama durumun. T.C. kimlik numaran düz yazı olarak saklanmaz; yalnızca aynı numaranın ikinci bir hesapta kullanılmasını engellemek için geri döndürülemeyen bir özet tutulur.</li>
+        <li><strong>Kullanım bilgileri:</strong> seyahat ilanların, başvuruların, mesajların, yaptığın ve aldığın değerlendirmeler, engellediğin kullanıcılar, şikâyetler ve bildirimler.</li>
+        <li><strong>Teknik bilgiler:</strong> oturumunu sürdürmek için çerez ve kötüye kullanımı önlemek için kısa süreli giriş denemesi sayacı (IP adresiyle ilişkilendirilir ve bellekte tutulur).</li>
+    </ul>
+</section>
+
+<section class="kart">
+    <h2>3. Verileri neden işliyoruz?</h2>
+    <p>Gezginleri yerel rehberlerle buluşturmak, hesabını doğrulamak, mesajlaşma ve değerlendirmeyi çalıştırmak, kullanıcıların güvenliğini sağlamak (mesaj filtresi, engelleme ve şikâyet) için. Hukuki sebep: açık rızan ve hizmetin sunulması için verinin işlenmesinin gerekli olması.</p>
+</section>
+
+<section class="kart">
+    <h2>4. Verilerini kimlerle paylaşıyoruz?</h2>
+    <ul>
+        <li>Verilerini satmıyoruz ve reklam amacıyla kullanmıyoruz.</li>
+        <li>Profil bilgilerin (kullanıcı adı, fotoğraf, yaş, şehir, ilgi alanları, diller, hakkında, rozetler ve puanların) platformdaki diğer üyeler tarafından görülür. E-posta ve telefon numaran diğer üyelere gösterilmez.</li>
+        <li>Rota sayfasındaki harita, <strong>unpkg.com</strong> (harita kütüphanesi) ve <strong>OpenStreetMap</strong> (harita görüntüleri) sunucularından yüklenir. Haritayı açtığında IP adresin bu hizmetlere iletilir.</li>
+        <li>Şikâyet ettiğin ya da hakkında şikâyet edilen içerik, güvenlik amacıyla platform yöneticileri tarafından incelenebilir.</li>
+    </ul>
+</section>
+
+<section class="kart">
+    <h2>5. Ne kadar süre saklıyoruz?</h2>
+    <p>Hesabın açık olduğu sürece. Hesabını sildiğinde profilin, fotoğrafın, ilanların, başvuruların, mesajların, değerlendirmelerin, engellemelerin, şikâyetlerin ve bildirimlerin kalıcı olarak silinir. Doğrulama ve şifre sıfırlama kodları en fazla 10 dakika geçerlidir.</p>
+</section>
+
+<section class="kart">
+    <h2>6. Haklarını nasıl kullanırsın? (KVKK madde 11)</h2>
+    <ul>
+        <li><strong>Bilgi alma ve erişim:</strong> <a href="{{ url_for('account') }}">Hesabım</a> sayfasından verilerini indirebilirsin.</li>
+        <li><strong>Düzeltme:</strong> profil bilgilerini <a href="{{ url_for('edit_profile') }}">profil düzenleme</a> sayfasından değiştirebilirsin.</li>
+        <li><strong>Silme:</strong> <a href="{{ url_for('account') }}">Hesabım</a> sayfasından hesabını kalıcı olarak silebilirsin.</li>
+        <li><strong>Diğer talepler ve itiraz:</strong> {{ config.KVKK_ILETISIM }} adresine yazabilirsin. Yanıtımızdan memnun kalmazsan Kişisel Verileri Koruma Kurulu'na başvurma hakkın vardır.</li>
+    </ul>
+</section>
+
+<section class="kart">
+    <h2>7. Çerezler</h2>
+    <p>Yalnızca zorunlu çerezler kullanılır: oturumunu sürdüren çerez ve formları sahte isteklere karşı koruyan güvenlik çerezi. Reklam veya izleme çerezi yoktur.</p>
+</section>
+
+<section class="kart">
+    <h2>8. Yaş sınırı</h2>
+    <p>Platform yalnızca 18 yaşını doldurmuş kişiler içindir. Kayıt sırasında bunu onaylaman gerekir.</p>
+</section>
+
+<section class="kart">
+    <h2>9. Güvenlik</h2>
+    <p>Şifreler özetlenerek saklanır, formlar sahte isteklere karşı korunur, yüklenen fotoğraflardan konum gibi gizli bilgiler silinir. Yine de hiçbir sistem tamamen risksiz değildir: tanımadığın biriyle her zaman halka açık bir yerde buluş ve <a href="{{ url_for('safety') }}">güvenlik ipuçlarını</a> oku.</p>
+</section>
+
+{% else %}
+<section class="kart">
+    <h2>1. Data controller</h2>
+    <p>Birlikte Keşfet is a term project developed for the Programming Languages course at Sivas Cumhuriyet University. The project team is responsible for processing personal data. Contact: <strong>{{ config.KVKK_ILETISIM }}</strong></p>
+</section>
+
+<section class="kart">
+    <h2>2. What data do we process?</h2>
+    <ul>
+        <li><strong>Account details:</strong> username, email address, password (only as a one-way hash).</li>
+        <li><strong>Profile details:</strong> age, city, interests, spoken languages, bio and profile photo.</li>
+        <li><strong>Verification details:</strong> phone number and your verification status. Your national ID number is not stored in plain text; only a one-way hash is kept to prevent the same number being used on a second account.</li>
+        <li><strong>Usage data:</strong> your trip requests, applications, messages, ratings given and received, users you blocked, reports and notifications.</li>
+        <li><strong>Technical data:</strong> a cookie to keep you logged in, and a short-lived login-attempt counter to prevent abuse (linked to your IP address and kept in memory).</li>
+    </ul>
+</section>
+
+<section class="kart">
+    <h2>3. Why do we process it?</h2>
+    <p>To connect travellers with local guides, verify your account, run messaging and ratings, and keep users safe (message filter, blocking and reports). Legal basis: your explicit consent and the need to process data to provide the service.</p>
+</section>
+
+<section class="kart">
+    <h2>4. Who do we share it with?</h2>
+    <ul>
+        <li>We do not sell your data or use it for advertising.</li>
+        <li>Your profile details (username, photo, age, city, interests, languages, bio, badges and ratings) are visible to other members. Your email and phone number are not shown to other members.</li>
+        <li>The map on route pages is loaded from <strong>unpkg.com</strong> (map library) and <strong>OpenStreetMap</strong> (map images). Your IP address is sent to these services when you open the map.</li>
+        <li>Content you report, or that is reported about you, may be reviewed by platform administrators for safety.</li>
+    </ul>
+</section>
+
+<section class="kart">
+    <h2>5. How long do we keep it?</h2>
+    <p>For as long as your account is open. When you delete your account, your profile, photo, trip requests, applications, messages, ratings, blocks, reports and notifications are permanently deleted. Verification and password-reset codes are valid for 10 minutes at most.</p>
+</section>
+
+<section class="kart">
+    <h2>6. How can you use your rights? (KVKK article 11)</h2>
+    <ul>
+        <li><strong>Access:</strong> download your data from the <a href="{{ url_for('account') }}">My account</a> page.</li>
+        <li><strong>Correction:</strong> change your details on the <a href="{{ url_for('edit_profile') }}">edit profile</a> page.</li>
+        <li><strong>Deletion:</strong> permanently delete your account on the <a href="{{ url_for('account') }}">My account</a> page.</li>
+        <li><strong>Other requests and objections:</strong> write to {{ config.KVKK_ILETISIM }}. If you are not satisfied with our reply, you may complain to the Personal Data Protection Authority of Türkiye.</li>
+    </ul>
+</section>
+
+<section class="kart">
+    <h2>7. Cookies</h2>
+    <p>Only essential cookies are used: the cookie that keeps you logged in and a security cookie that protects forms against forged requests. There are no advertising or tracking cookies.</p>
+</section>
+
+<section class="kart">
+    <h2>8. Age limit</h2>
+    <p>The platform is only for people aged 18 or over. You must confirm this when you sign up.</p>
+</section>
+
+<section class="kart">
+    <h2>9. Security</h2>
+    <p>Passwords are stored hashed, forms are protected against forged requests, and hidden information such as location is removed from uploaded photos. No system is completely risk-free though: always meet people you don't know in a public place and read the <a href="{{ url_for('safety') }}">safety tips</a>.</p>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ t('routes.baslik') }} | {{ t('app.ad') }}{% endblock %}
+
+{% block content %}
+<section class="sayfa-baslik">
+    <h1>{{ t('routes.baslik') }}</h1>
+    <p class="muted">{{ t('routes.alt') }}</p>
+</section>
+
+<section class="bolum">
+    <h2>{{ ikon('pin') }} {{ t('routes.sivas') }}</h2>
+    <div class="kart-izgara iki-kolon">
+        {% for rota in sivas_rotalari %}
+        <a class="kart rota-kart rota-sivas" href="{{ url_for('route_detail', slug=rota.slug) }}">
+            <h3>{{ yerel(rota.baslik) }}</h3>
+            <p>{{ yerel(rota.ozet) }}</p>
+            <span class="kart-alt">
+                <span>{{ ikon('clock') }} {{ yerel(rota.sure) }}</span>
+                <span>{{ ikon('rota') }} {{ rota.duraklar|length }} {{ t('routes.durak') }}</span>
+            </span>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="bolum">
+    <h2>{{ ikon('map') }} {{ t('routes.populer') }}</h2>
+    <div class="kart-izgara">
+        {% for rota in diger_rotalar %}
+        <a class="kart rota-kart" href="{{ url_for('route_detail', slug=rota.slug) }}">
+            <span class="etiket etiket-ikincil">{{ ikon('pin') }} {{ rota.il }}</span>
+            <h3>{{ yerel(rota.baslik) }}</h3>
+            <p>{{ yerel(rota.ozet) }}</p>
+            <span class="kart-alt">
+                <span>{{ ikon('clock') }} {{ yerel(rota.sure) }}</span>
+                <span>{{ ikon('rota') }} {{ rota.duraklar|length }} {{ t('routes.durak') }}</span>
+            </span>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

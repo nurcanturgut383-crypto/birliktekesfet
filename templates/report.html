@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "_makrolar.html" import csrf with context %}
+{% block title %}{{ t('report.baslik') }} | {{ t('app.ad') }}{% endblock %}
+
+{% block content %}
+<section class="form-kart">
+    <h1>{{ ikon('flag') }} {{ t('report.baslik') }}</h1>
+    <p class="muted">{{ t('report.alt', kullanici=hedef['username']) }}</p>
+
+    <form method="post">
+        {{ csrf() }}
+        {% if basvuru_id %}<input type="hidden" name="application_id" value="{{ basvuru_id }}">{% endif %}
+
+        <label for="reason">{{ t('report.neden') }}</label>
+        <select id="reason" name="reason" required>
+            {% for n in nedenler %}
+                <option value="{{ n }}">{{ t('report.neden_' ~ n) }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="details">{{ t('report.ayrinti') }}</label>
+        <textarea id="details" name="details" rows="5" maxlength="1000" data-sayac="rapor-sayac"></textarea>
+        <small class="ipucu"><span id="rapor-sayac">0</span>/1000</small>
+
+        <div class="eylem-satiri">
+            <button class="btn btn-tehlike" type="submit">{{ t('report.gonder') }}</button>
+            <a class="btn btn-cerceve" href="{{ url_for('user_profile', kullanici_id=hedef['id']) }}">{{ t('common.vazgec') }}</a>
+        </div>
+    </form>
+    <p class="muted kucuk">{{ ikon('alert') }} {{ t('report.acil') }}</p>
+</section>
+{% endblock %}

@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}{{ t('app.ad') }} | {{ t('home.baslik') }}{% endblock %}
+
+{% block content %}
+{% set ornek = sivas_rotalari[0] if sivas_rotalari else none %}
+<section class="hero">
+    <div class="hero-metin">
+        <h1>{{ t('home.baslik') }}</h1>
+        <p class="hero-alt">{{ t('home.alt') }}</p>
+        <div class="hero-butonlar">
+            {% if g.user %}
+                <a class="btn btn-acik" href="{{ url_for('trips') }}">{{ t('home.ilanlara_git') }}</a>
+            {% else %}
+                <a class="btn btn-acik" href="{{ url_for('register') }}">{{ t('home.basla') }}</a>
+            {% endif %}
+            <a class="btn btn-cerceve-acik" href="{{ url_for('routes') }}">{{ t('home.rotalari_gor') }}</a>
+        </div>
+        <p class="hero-not">{{ t('home.ucretsiz_not') }}</p>
+    </div>
+
+    {% if ornek %}
+    <article class="bilet">
+        <header class="bilet-ust">
+            <span class="bilet-il">{{ ikon('pin') }} {{ ornek.il }}</span>
+            <h2><a href="{{ url_for('route_detail', slug=ornek.slug) }}">{{ yerel(ornek.baslik) }}</a></h2>
+            <p class="bilet-bilgi">
+                <span>{{ ikon('clock') }} {{ yerel(ornek.sure) }}</span>
+                <span>{{ ikon('rota') }} {{ ornek.duraklar|length }} {{ t('routes.durak') }}</span>
+            </p>
+        </header>
+        <ol class="bilet-duraklar">
+            {% for durak in ornek.duraklar %}
+            <li><span class="durak-no">{{ loop.index }}</span><span>{{ yerel(durak.ad) }}</span></li>
+            {% endfor %}
+        </ol>
+        <a class="bilet-alt" href="{{ url_for('route_detail', slug=ornek.slug) }}">{{ t('home.rotayi_ac') }} {{ ikon('ok-sag') }}</a>
+    </article>
+    {% endif %}
+</section>
+
+<section class="bolum">
+    <div class="bolum-baslik">
+        <div>
+            <h2>{{ t('home.sivas_baslik') }}</h2>
+            <p class="muted">{{ t('home.sivas_alt') }}</p>
+        </div>
+        <a class="bolum-baglanti" href="{{ url_for('routes') }}">{{ t('home.tum_rotalar') }} {{ ikon('ok-sag') }}</a>
+    </div>
+    <div class="kart-izgara iki-kolon">
+        {% for rota in sivas_rotalari %}
+        <a class="kart rota-kart" href="{{ url_for('route_detail', slug=rota.slug) }}">
+            <h3>{{ yerel(rota.baslik) }}</h3>
+            <p>{{ yerel(rota.ozet) }}</p>
+            <span class="kart-alt">
+                <span>{{ ikon('clock') }} {{ yerel(rota.sure) }}</span>
+                <span>{{ ikon('rota') }} {{ rota.duraklar|length }} {{ t('routes.durak') }}</span>
+            </span>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="bolum nasil">
+    <div>
+        <h2>{{ t('home.nasil_baslik') }}</h2>
+        <ol class="zaman-cizgisi">
+            {% for i in range(1, 8) %}
+            <li><span class="adim-no">{{ i }}</span><span>{{ t('home.adim' ~ i) }}</span></li>
+            {% endfor %}
+        </ol>
+    </div>
+    <div class="roller">
+        <div class="rol-blok">
+            <span class="rol-ikon">{{ ikon('bag') }}</span>
+            <h3>{{ t('rol.gezgin') }}</h3>
+            <p>{{ t('home.gezgin_aciklama') }}</p>
+        </div>
+        <div class="rol-blok">
+            <span class="rol-ikon">{{ ikon('home') }}</span>
+            <h3>{{ t('rol.rehber') }}</h3>
+            <p>{{ t('home.rehber_aciklama') }}</p>
+        </div>
+    </div>
+</section>
+
+<section class="bolum guvenlik-seridi">
+    <div>
+        <h2>{{ ikon('shield') }} {{ t('home.guvenlik_baslik') }}</h2>
+        <p class="muted">{{ t('home.guvenlik_not') }}</p>
+        <a class="btn btn-cerceve" href="{{ url_for('safety') }}">{{ t('home.guvenlik_link') }}</a>
+    </div>
+    <ul class="tik-liste">
+        <li>{{ t('home.guvenlik1') }}</li>
+        <li>{{ t('home.guvenlik2') }}</li>
+        <li>{{ t('home.guvenlik3') }}</li>
+        <li>{{ t('home.guvenlik4') }}</li>
+    </ul>
+</section>
+{% endblock %}

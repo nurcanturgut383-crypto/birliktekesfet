@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% from "_makrolar.html" import csrf with context %}
+{% block title %}{{ t('auth.kayit_baslik') }} | {{ t('app.ad') }}{% endblock %}
+
+{% block content %}
+<section class="form-kart">
+    <h1>{{ t('auth.kayit_baslik') }}</h1>
+    <p class="muted">{{ t('auth.kayit_alt') }}</p>
+
+    <form method="post" enctype="multipart/form-data" novalidate>
+        {{ csrf() }}
+
+        <label for="username">{{ t('auth.kullanici_adi') }}</label>
+        <input id="username" name="username" type="text" required minlength="2" maxlength="40"
+               autocomplete="nickname" value="{{ form.get('username', '') }}">
+
+        <label for="email">{{ t('auth.eposta') }}</label>
+        <input id="email" name="email" type="email" required maxlength="120"
+               autocomplete="email" value="{{ form.get('email', '') }}">
+
+        <label for="password">{{ t('auth.sifre') }}</label>
+        <input id="password" name="password" type="password" required minlength="8"
+               maxlength="128" autocomplete="new-password">
+        <small class="ipucu">{{ t('auth.sifre_kural') }}</small>
+
+        <label for="photo">{{ t('auth.foto') }}</label>
+        <input id="photo" name="photo" type="file" required accept="image/jpeg,image/png,image/webp"
+               data-onizleme="foto-onizleme">
+        <small class="ipucu">{{ ikon('camera') }} {{ t('auth.foto_kural') }}</small>
+        <img id="foto-onizleme" class="foto-onizleme" alt="" hidden>
+
+        <label class="onay-kutusu">
+            <input type="checkbox" name="kvkk" required>
+            <span>{{ t('auth.kvkk') }} <a href="{{ url_for('privacy') }}" target="_blank" rel="noopener">{{ t('auth.aydinlatma') }}</a> ·
+                <a href="{{ url_for('safety') }}" target="_blank" rel="noopener">{{ t('nav.guvenlik') }}</a></span>
+        </label>
+
+        <label class="onay-kutusu">
+            <input type="checkbox" name="yas18" required>
+            <span>{{ t('auth.yas18') }}</span>
+        </label>
+
+        <button type="submit" class="btn btn-tam">{{ t('auth.kayit_ol') }}</button>
+    </form>
+
+    <p class="muted">{{ t('auth.hesabin_var') }} <a href="{{ url_for('login') }}">{{ t('nav.giris') }}</a></p>
+</section>
+{% endblock %}

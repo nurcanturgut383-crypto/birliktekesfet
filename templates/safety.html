@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}{{ t('safety.baslik') }} | {{ t('app.ad') }}{% endblock %}
+
+{% block content %}
+<section class="sayfa-baslik">
+    <h1>{{ ikon('shield') }} {{ t('safety.baslik') }}</h1>
+    <p class="muted">{{ t('safety.alt') }}</p>
+</section>
+
+<section class="kart vurgu">
+    <h2>{{ ikon('pin') }} {{ t('safety.halka_acik_baslik') }}</h2>
+    <p>{{ t('safety.halka_acik_metin') }}</p>
+</section>
+
+<div class="kart-izgara">
+    <section class="kart">
+        <h3>{{ t('safety.once_baslik') }}</h3>
+        <ul class="tik-liste">
+            <li>{{ t('safety.once1') }}</li>
+            <li>{{ t('safety.once2') }}</li>
+            <li>{{ t('safety.once3') }}</li>
+            <li>{{ t('safety.once4') }}</li>
+        </ul>
+    </section>
+    <section class="kart">
+        <h3>{{ t('safety.sirasinda_baslik') }}</h3>
+        <ul class="tik-liste">
+            <li>{{ t('safety.sirasinda1') }}</li>
+            <li>{{ t('safety.sirasinda2') }}</li>
+            <li>{{ t('safety.sirasinda3') }}</li>
+            <li>{{ t('safety.sirasinda4') }}</li>
+        </ul>
+    </section>
+    <section class="kart">
+        <h3>{{ t('safety.mesaj_baslik') }}</h3>
+        <ul class="tik-liste">
+            <li>{{ t('safety.mesaj1') }}</li>
+            <li>{{ t('safety.mesaj2') }}</li>
+            <li>{{ t('safety.mesaj3') }}</li>
+        </ul>
+    </section>
+    <section class="kart">
+        <h3>{{ t('safety.bildir_baslik') }}</h3>
+        <ul class="tik-liste">
+            <li>{{ t('safety.bildir1') }}</li>
+            <li>{{ t('safety.bildir2') }}</li>
+            <li>{{ t('safety.bildir3') }}</li>
+        </ul>
+    </section>
+</div>
+
+<section class="kart">
+    <h3>{{ t('safety.dogrulama_baslik') }}</h3>
+    <p>{{ t('safety.dogrulama_metin') }}</p>
+    <p class="muted">{{ t('safety.garanti_degil') }}</p>
+</section>
+
+<section class="kart uyari-kart">
+    <h3>{{ ikon('alert') }} {{ t('safety.acil_baslik') }}</h3>
+    <p>{{ t('safety.acil_metin') }}</p>
+</section>
+{% endblock %}

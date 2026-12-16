@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% from "_makrolar.html" import csrf, avatar with context %}
+{% block title %}{{ t('profile.duzenle') }} | {{ t('app.ad') }}{% endblock %}
+
+{% block content %}
+<section class="form-kart genis">
+    <h1>{{ t('profile.duzenle') }}</h1>
+
+    <form method="post" enctype="multipart/form-data" novalidate>
+        {{ csrf() }}
+
+        <div class="foto-alani">
+            {{ avatar(user, '', 'xl') }}
+            <div>
+                <label for="photo">{{ t('profile.foto') }}</label>
+                <input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp"
+                       data-onizleme="foto-onizleme">
+                <small class="ipucu">{{ ikon('camera') }} {{ t('auth.foto_kural') }}</small>
+                <img id="foto-onizleme" class="foto-onizleme" alt="" hidden>
+            </div>
+        </div>
+
+        <label for="age">{{ t('profile.yas_alan') }}</label>
+        <input id="age" name="age" type="number" min="18" max="100" value="{{ user['age'] or '' }}">
+
+        <label for="city">{{ t('profile.sehir') }}</label>
+        <select id="city" name="city">
+            <option value="">{{ t('profile.sehir_sec') }}</option>
+            {% for il in iller %}
+                <option value="{{ il }}" {{ 'selected' if user['city'] == il }}>{{ il }}</option>
+            {% endfor %}
+        </select>
+        <small class="ipucu">{{ ikon('pin') }} {{ t('profile.sehir_ipucu') }}</small>
+
+        <label for="interests">{{ t('profile.ilgi') }}</label>
+        <input id="interests" name="interests" type="text" maxlength="300"
+               placeholder="{{ t('profile.ilgi_ornek') }}" value="{{ user['interests'] or '' }}">
+
+        <label for="languages">{{ t('profile.diller') }}</label>
+        <input id="languages" name="languages" type="text" maxlength="200"
+               placeholder="{{ t('profile.dil_ornek') }}" value="{{ user['languages'] or '' }}">
+
+        <label for="bio">{{ t('profile.hakkinda') }}</label>
+        <textarea id="bio" name="bio" rows="4" maxlength="500" data-sayac="bio-sayac">{{ user['bio'] or '' }}</textarea>
+        <small class="ipucu"><span id="bio-sayac">0</span>/500 · {{ t('profile.filtre_not') }}</small>
+
+        <div class="eylem-satiri">
+            <button type="submit" class="btn">{{ t('profile.kaydet') }}</button>
+            <a class="btn btn-cerceve" href="{{ url_for('profile') }}">{{ t('common.vazgec') }}</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="{{ dil }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0a7e8c">
+    <title>{% block title %}{{ t('app.ad') }}{% endblock %}</title>
+    <script src="{{ url_for('static', filename='tema.js') }}"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+    {% block head %}{% endblock %}
+</head>
+<body>
+<a class="atla" href="#icerik">{{ t('nav.icerige_atla') }}</a>
+
+<header class="ust">
+    <div class="kap ust-ic">
+        <a class="logo" href="{{ url_for('home') }}">
+            <span class="logo-isaret">{{ ikon('logo') }}</span>
+            <span>{{ t('app.ad') }}</span>
+        </a>
+
+        <input type="checkbox" id="menu-ac" class="gizli-kutu">
+        <label for="menu-ac" class="menu-dugme" aria-label="{{ t('nav.menu') }}">
+            <span></span><span></span><span></span>
+        </label>
+
+        <nav class="menu" aria-label="{{ t('nav.menu') }}">
+            {% set ep = request.endpoint %}
+            <a href="{{ url_for('routes') }}"{% if ep in ('routes', 'route_detail') %} class="aktif" aria-current="page"{% endif %}>{{ t('nav.rotalar') }}</a>
+            {% if g.user %}
+                <a href="{{ url_for('trips') }}"{% if ep == 'trips' %} class="aktif" aria-current="page"{% endif %}>{{ t('nav.ilanlar') }}</a>
+                <a href="{{ url_for('applications') }}"{% if ep == 'applications' %} class="aktif" aria-current="page"{% endif %}>{{ t('nav.gelen') }}</a>
+                <a href="{{ url_for('my_applications') }}"{% if ep == 'my_applications' %} class="aktif" aria-current="page"{% endif %}>{{ t('nav.basvurularim') }}</a>
+                <a href="{{ url_for('chats') }}"{% if ep in ('chats', 'messages') %} class="aktif" aria-current="page"{% endif %}>{{ t('nav.sohbetler') }}</a>
+                <a href="{{ url_for('notifications') }}" class="zil" aria-label="{{ t('nav.bildirimler') }}">
+                    {{ ikon('bell') }}<span class="zil-yazi"> {{ t('nav.bildirimler') }}</span>
+                    {% if g.okunmamis %}<span class="sayac">{{ g.okunmamis }}</span>{% endif %}
+                </a>
+                <details class="acilir">
+                    <summary>{{ g.user['username'] }} {{ ikon('asagi') }}</summary>
+                    <div class="acilir-ic">
+                        <a href="{{ url_for('profile') }}">{{ t('nav.profil') }}</a>
+                        <a href="{{ url_for('verify') }}">{{ t('nav.dogrulama') }}</a>
+                        <a href="{{ url_for('blocks') }}">{{ t('nav.engellenenler') }}</a>
+                        <a href="{{ url_for('safety') }}">{{ t('nav.guvenlik') }}</a>
+                        {% if g.admin %}<a href="{{ url_for('admin_reports') }}">{{ t('nav.yonetici') }}</a>{% endif %}
+                        <form method="post" action="{{ url_for('logout') }}">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="baglanti-dugme">{{ t('nav.cikis') }}</button>
+                        </form>
+                    </div>
+                </details>
+            {% else %}
+                <a href="{{ url_for('safety') }}">{{ t('nav.guvenlik') }}</a>
+                <a href="{{ url_for('login') }}">{{ t('nav.giris') }}</a>
+                <a class="btn btn-kucuk" href="{{ url_for('register') }}">{{ t('nav.kayit') }}</a>
+            {% endif %}
+            <button type="button" class="tema-dugme" data-tema-degistir aria-pressed="false"
+                    aria-label="{{ t('tema.degistir') }}" title="{{ t('tema.degistir') }}">
+                <span class="tema-ay">{{ ikon('ay') }}</span><span class="tema-gunes">{{ ikon('gunes') }}</span>
+            </button>
+            <span class="dil-sec" role="group" aria-label="{{ t('nav.dil') }}">
+                <a href="{{ url_for('dil_degistir', kod='tr') }}" class="{{ 'aktif' if dil == 'tr' }}" lang="tr">TR</a>
+                <a href="{{ url_for('dil_degistir', kod='en') }}" class="{{ 'aktif' if dil == 'en' }}" lang="en">EN</a>
+            </span>
+        </nav>
+    </div>
+</header>
+
+<main id="icerik" class="kap ana">
+    {% with mesajlar = get_flashed_messages(with_categories=true) %}
+        {% if mesajlar %}
+            <div class="flash-alani" role="status">
+                {% for kategori, m in mesajlar %}
+                    {% set parca = m.split('|') %}
+                    <div class="flash flash-{{ kategori }}">
+                        {%- if parca|length > 1 -%}{{ t(parca[0], kod=parca[1]) }}{%- else -%}{{ t(parca[0]) }}{%- endif -%}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="alt">
+    <div class="kap alt-ic">
+        <div class="alt-marka">
+            <a class="logo" href="{{ url_for('home') }}">
+                <span class="logo-isaret">{{ ikon('logo') }}</span>
+                <span>{{ t('app.ad') }}</span>
+            </a>
+            <p>{{ t('footer.proje') }}</p>
+        </div>
+        <nav class="alt-kolon" aria-label="{{ t('footer.kesfet') }}">
+            <h2>{{ t('footer.kesfet') }}</h2>
+            <a href="{{ url_for('routes') }}">{{ t('nav.rotalar') }}</a>
+            {% if g.user %}<a href="{{ url_for('trips') }}">{{ t('nav.ilanlar') }}</a>{% endif %}
+        </nav>
+        <nav class="alt-kolon" aria-label="{{ t('footer.destek') }}">
+            <h2>{{ t('footer.destek') }}</h2>
+            <a href="{{ url_for('safety') }}">{{ t('footer.ipuclari') }}</a>
+            <a href="{{ url_for('privacy') }}">{{ t('footer.gizlilik') }}</a>
+        </nav>
+        <nav class="alt-kolon" aria-label="{{ t('footer.hesap') }}">
+            <h2>{{ t('footer.hesap') }}</h2>
+            {% if g.user %}
+                <a href="{{ url_for('profile') }}">{{ t('nav.profil') }}</a>
+                <a href="{{ url_for('verify') }}">{{ t('nav.dogrulama') }}</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">{{ t('nav.giris') }}</a>
+                <a href="{{ url_for('register') }}">{{ t('nav.kayit') }}</a>
+            {% endif %}
+        </nav>
+    </div>
+    <div class="kap alt-uyari">
+        <p>{{ ikon('shield') }} {{ t('footer.guvenlik') }} <a href="{{ url_for('safety') }}">{{ t('footer.ipuclari') }}</a></p>
+    </div>
+</footer>
+</body>
+</html>

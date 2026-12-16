@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% from "_makrolar.html" import csrf, avatar, rozetler, puan, durum, rol with context %}
+{% block title %}{{ t('apps.gelen_baslik') }} | {{ t('app.ad') }}{% endblock %}
+
+{% block content %}
+<div class="card kart">
+    <h1>{{ t('apps.gelen_baslik') }}</h1>
+    <p class="muted">{{ t('apps.gelen_alt') }}</p>
+
+    {% if applications %}
+        {% for application in applications %}
+            <div class="item ogeler">
+                <header class="ilan-ust">
+                    <a class="kisi" href="{{ url_for('user_profile', kullanici_id=application['a_id']) }}">
+                        {{ avatar(application, 'a_', 'md') }}
+                        <span>
+                            <strong>{{ application['a_username'] }}</strong>
+                            {{ puan(application, 'a_') }}
+                        </span>
+                    </a>
+                    {{ rol('rehber') }}
+                </header>
+                {{ rozetler(application, 'a_') }}
+
+                <h3>{{ ikon('pin') }} {{ application['destination'] }}</h3>
+                <p><strong>{{ t('apps.tarih') }}:</strong> {{ application['travel_date']|tarih }}</p>
+                <p><strong>{{ t('apps.durum') }}:</strong> {{ durum(application['status']) }}</p>
+
+                {# Basvuranin profili: kabul etmeden once tanimana yardimci olur #}
+                <details>
+                    <summary>{{ t('apps.profil_gor') }}</summary>
+                    <p><strong>{{ t('profile.yas') }}:</strong> {{ application['a_age'] or t('common.belirtilmemis') }}</p>
+                    <p><strong>{{ t('profile.sehir') }}:</strong> {{ application['a_city'] or t('common.belirtilmemis') }}</p>
+                    <p><strong>{{ t('profile.ilgi') }}:</strong> {{ application['a_interests'] or t('common.belirtilmemis') }}</p>
+                    <p><strong>{{ t('profile.diller') }}:</strong> {{ application['a_languages'] or t('common.belirtilmemis') }}</p>
+                    <p><strong>{{ t('profile.hakkinda') }}:</strong> {{ application['a_bio'] or t('common.belirtilmemis') }}</p>
+                </details>
+
+                {% if application['note'] %}
+                    <blockquote class="alinti"><strong>{{ t('apps.not') }}:</strong> {{ application['note'] }}</blockquote>
+                {% endif %}
+
+                {% if application['status'] == 'pending' %}
+                    <p class="muted kucuk">{{ ikon('shield') }} {{ t('apps.halka_acik_not') }}</p>
+                    <div class="actions eylem-satiri">
+                        <form method="POST"
+                              action="{{ url_for('manage_application', application_id=application['id'], action='accept') }}">
+                            {{ csrf() }}
+                            <button type="submit" class="btn">{{ t('apps.kabul') }}</button>
+                        </form>
+
+                        <form method="POST"
+                              action="{{ url_for('manage_application', application_id=application['id'], action='reject') }}">
+                            {{ csrf() }}
+                            <button type="submit" class="btn btn-tehlike">{{ t('apps.red') }}</button>
+                        </form>
+                    </div>
+                {% elif application['status'] in ('accepted', 'completed') %}
+                    <div class="eylem-satiri">
+                        <a class="btn" href="{{ url_for('messages', application_id=application['id']) }}">{{ ikon('message') }} {{ t('chat.mesajlas') }}</a>
+
+                        {% if application['status'] == 'accepted' %}
+                            <form method="post" action="{{ url_for('complete_trip', application_id=application['id']) }}"
+                                  data-onay="{{ t('apps.tamamla_onay') }}">
+                                {{ csrf() }}
+                                <button class="btn btn-cerceve" type="submit">{{ ikon('check') }} {{ t('apps.tamamla') }}</button>
+                            </form>
+                            <form method="post" action="{{ url_for('cancel_trip', application_id=application['id']) }}"
+                                  data-onay="{{ t('apps.iptal_onay') }}">
+                                {{ csrf() }}
+                                <button class="btn btn-tehlike" type="submit">{{ ikon('ban') }} {{ t('apps.iptal') }}</button>
+                            </form>
+                        {% elif not application['yorumladim'] %}
+                            <a class="btn btn-vurgu" href="{{ url_for('review', application_id=application['id']) }}">{{ ikon('yildiz') }} {{ t('apps.degerlendir') }}</a>
+                        {% else %}
+                            <span class="durum durum-accepted">{{ ikon('check') }} {{ t('apps.degerlendirdin') }}</span>
+                        {% endif %}
+                    </div>
+                {% elif application['status'] == 'cancelled' %}
+                    <p class="muted kucuk">{{ t('apps.iptal_not') }}</p>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="muted">{{ t('apps.gelen_yok') }}</p>
+    {% endif %}
+</div>
+{% endblock %}

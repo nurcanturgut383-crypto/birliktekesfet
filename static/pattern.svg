@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="90" height="90" viewBox="0 0 90 90">
+  <!-- Selcuklu sekizgen yildiz motifi (iki ust uste bindirilmis kare) -->
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.13" stroke-width="1.5">
+    <rect x="25" y="25" width="40" height="40"/>
+    <rect x="25" y="25" width="40" height="40" transform="rotate(45 45 45)"/>
+    <circle cx="45" cy="45" r="9"/>
+  </g>
+</svg>

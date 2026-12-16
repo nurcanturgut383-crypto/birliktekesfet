@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "_makrolar.html" import csrf with context %}
+{% block title %}{{ user['username'] }} | {{ t('app.ad') }}{% endblock %}
+
+{% block content %}
+{% include "_profil_ust.html" %}
+
+<div class="eylem-satiri">
+    <a class="btn btn-cerceve" href="{{ url_for('report_user', kullanici_id=user['id']) }}">{{ ikon('flag') }} {{ t('report.bildir') }}</a>
+    <form method="post" action="{{ url_for('block_user', kullanici_id=user['id']) }}" data-onay="{{ t('block.onay') }}">
+        {{ csrf() }}
+        <button class="btn btn-tehlike" type="submit">{{ ikon('ban') }} {{ t('block.engelle') }}</button>
+    </form>
+</div>
+
+{% include "_yorumlar.html" %}
+{% endblock %}

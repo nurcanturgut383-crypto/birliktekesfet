@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% from "_makrolar.html" import csrf, avatar, rozetler, puan, durum, rol with context %}
+{% block title %}{{ t('chat.sohbet') }} | {{ t('app.ad') }}{% endblock %}
+
+{% block content %}
+<section class="kart sohbet-ust">
+    <a class="kisi" href="{{ url_for('user_profile', kullanici_id=diger['id']) }}">
+        {{ avatar(diger, '', 'md') }}
+        <span>
+            <strong>{{ diger['username'] }}</strong>
+            {{ puan(diger) }}
+            {{ rol('gezgin' if rolum == 'rehber' else 'rehber') }}
+        </span>
+    </a>
+    <div>
+        <p class="kucuk">{{ ikon('pin') }} {{ application['destination'] }} · {{ ikon('calendar') }} {{ application['travel_date']|tarih }} · {{ durum(application['status']) }}</p>
+        {{ rozetler(diger) }}
+    </div>
+    <div class="eylem-satiri">
+        {% if application['status'] == 'accepted' %}
+            <form method="post" action="{{ url_for('complete_trip', application_id=application['id']) }}"
+                  data-onay="{{ t('apps.tamamla_onay') }}">
+                {{ csrf() }}
+                <button class="btn btn-cerceve" type="submit">{{ ikon('check') }} {{ t('apps.tamamla') }}</button>
+            </form>
+            <form method="post" action="{{ url_for('cancel_trip', application_id=application['id']) }}"
+                  data-onay="{{ t('apps.iptal_onay') }}">
+                {{ csrf() }}
+                <button class="btn btn-tehlike" type="submit">{{ ikon('ban') }} {{ t('apps.iptal') }}</button>
+            </form>
+        {% elif application['status'] == 'completed' %}
+            <a class="btn btn-vurgu" href="{{ url_for('review', application_id=application['id']) }}">{{ ikon('yildiz') }} {{ t('apps.degerlendir') }}</a>
+        {% endif %}
+        <a class="btn btn-cerceve" href="{{ url_for('report_user', kullanici_id=diger['id'], application=application['id']) }}">{{ ikon('flag') }} {{ t('report.bildir') }}</a>
+        {% if not engelli %}
+        <form method="post" action="{{ url_for('block_user', kullanici_id=diger['id']) }}" data-onay="{{ t('block.onay') }}">
+            {{ csrf() }}
+            <button class="btn btn-tehlike" type="submit">{{ ikon('ban') }} {{ t('block.engelle') }}</button>
+        </form>
+        {% endif %}
+    </div>
+</section>
+
+<section class="guvenlik-notu">
+    <strong>{{ ikon('shield') }} {{ t('chat.guvenlik_baslik') }}</strong>
+    <span>{{ t('chat.guvenlik_metin') }}</span>
+    <a href="{{ url_for('safety') }}">{{ t('footer.ipuclari') }}</a>
+</section>
+
+<section class="kart sohbet" aria-live="polite">
+    {% if messages %}
+        <ul class="mesaj-liste">
+            {% for m in messages %}
+            <li class="mesaj {{ 'benim' if m['sender_id'] == g.user['id'] else 'onun' }}">
+                <span class="mesaj-yazan">{{ m['username'] }} · <time>{{ m['created_at']|tarih }}</time></span>
+                <p>{{ m['message'] }}</p>
+            </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="muted">{{ t('chat.ilk_mesaj') }}</p>
+    {% endif %}
+    <span id="son"></span>
+</section>
+
+{% if engelli %}
+    <div class="kart uyari-kart">{{ ikon('ban') }} {{ t('chat.engelli') }}</div>
+{% else %}
+<section class="kart">
+    <form method="post" class="mesaj-formu">
+        {{ csrf() }}
+        <label for="message" class="gizli-etiket">{{ t('chat.mesaj') }}</label>
+        <textarea id="message" name="message" rows="3" maxlength="1000" required
+                  placeholder="{{ t('chat.mesaj_yaz') }}" data-sayac="mesaj-sayac">{{ taslak }}</textarea>
+        <div class="mesaj-alt">
+            <small class="ipucu"><span id="mesaj-sayac">0</span>/1000 · {{ t('chat.filtre_not') }}</small>
+            <button class="btn" type="submit">{{ t('chat.gonder') }}</button>
+        </div>
+    </form>
+
+    <form method="post" action="{{ url_for('suggest_meeting', application_id=application['id']) }}" class="bulusma-formu">
+        {{ csrf() }}
+        <label for="place">{{ ikon('pin') }} {{ t('chat.bulusma_oner') }}</label>
+        <div class="form-satiri">
+            <select id="place" name="place">
+                {% for yer in bulusma_noktalari %}<option value="{{ yer }}">{{ yer }}</option>{% endfor %}
+            </select>
+            <button class="btn btn-cerceve" type="submit">{{ t('chat.bulusma_gonder') }}</button>
+        </div>
+        <small class="ipucu">{{ t('chat.bulusma_not') }}</small>
+    </form>
+</section>
+{% endif %}
+{% endblock %}

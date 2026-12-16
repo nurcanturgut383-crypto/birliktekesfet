@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ t('nav.profil') }} | {{ t('app.ad') }}{% endblock %}
+
+{% block content %}
+{% include "_profil_ust.html" %}
+
+{% set tamam = user['email_verified'] and user['phone_verified'] and user['tc_verified'] and user['photo'] %}
+{% if not tamam %}
+<section class="kart uyari-kart">
+    <h3>{{ t('profile.dogrulama_eksik') }}</h3>
+    <ul class="kontrol-liste">
+        <li class="{{ 'ok' if user['photo'] }}">{{ t('verify.foto') }}</li>
+        <li class="{{ 'ok' if user['email_verified'] }}">{{ t('verify.eposta') }}</li>
+        <li class="{{ 'ok' if user['phone_verified'] }}">{{ t('verify.telefon') }}</li>
+        <li class="{{ 'ok' if user['tc_verified'] }}">{{ t('verify.kimlik') }}</li>
+    </ul>
+    <a class="btn" href="{{ url_for('verify') }}">{{ t('profile.dogrula') }}</a>
+</section>
+{% endif %}
+
+<div class="eylem-satiri">
+    <a class="btn" href="{{ url_for('edit_profile') }}">{{ t('profile.duzenle') }}</a>
+    <a class="btn btn-cerceve" href="{{ url_for('blocks') }}">{{ t('nav.engellenenler') }}</a>
+    <a class="btn btn-cerceve" href="{{ url_for('account') }}">{{ t('profile.hesap') }}</a>
+</div>
+
+{% include "_yorumlar.html" %}
+{% endblock %}

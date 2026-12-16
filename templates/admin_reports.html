@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% from "_makrolar.html" import csrf with context %}
+{% block title %}{{ t('nav.yonetici') }} | {{ t('app.ad') }}{% endblock %}
+
+{% block content %}
+<section class="sayfa-baslik">
+    <h1>{{ ikon('ayar') }} {{ t('admin.baslik') }}</h1>
+    <p class="muted">{{ t('admin.alt') }}</p>
+</section>
+
+{% if sikayetler %}
+<ul class="liste-kartlari">
+    {% for s in sikayetler %}
+    <li class="kart">
+        <p>
+            <span class="durum durum-{{ 'pending' if s['status'] == 'open' else 'accepted' }}">{{ t('admin.durum_' ~ s['status']) }}</span>
+            <strong>{{ s['reporter_name'] }}</strong> → <strong>{{ s['reported_name'] }}</strong>
+            <span class="muted kucuk">· {{ s['created_at']|tarih }}</span>
+        </p>
+        <p>{{ t('report.neden') }}: <strong>{{ t('report.neden_' ~ s['reason']) }}</strong></p>
+        {% if s['details'] %}<blockquote class="alinti">{{ s['details'] }}</blockquote>{% endif %}
+        <div class="eylem-satiri">
+            <a class="btn btn-cerceve" href="{{ url_for('user_profile', kullanici_id=s['reported_id']) }}">{{ t('admin.profil') }}</a>
+            {% if s['status'] == 'open' %}
+            <form method="post" action="{{ url_for('admin_resolve', rapor_id=s['id']) }}">
+                {{ csrf() }}
+                <button class="btn" type="submit">{{ t('admin.incelendi') }}</button>
+            </form>
+            {% endif %}
+            <form method="post" action="{{ url_for('admin_suspend', kullanici_id=s['reported_id']) }}"
+                  data-onay="{{ t('admin.askiya_onay') }}">
+                {{ csrf() }}
+                <button class="btn btn-tehlike" type="submit">
+                    {{ t('admin.askidan_al') if s['reported_suspended'] else t('admin.askiya_al') }}
+                </button>
+            </form>
+        </div>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<div class="bos-durum"><p>{{ t('admin.yok') }}</p></div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "_makrolar.html" import csrf, avatar with context %}
+{% block title %}{{ t('block.baslik') }} | {{ t('app.ad') }}{% endblock %}
+
+{% block content %}
+<section class="sayfa-baslik">
+    <h1>{{ ikon('ban') }} {{ t('block.baslik') }}</h1>
+    <p class="muted">{{ t('block.alt') }}</p>
+</section>
+
+{% if engellenenler %}
+<ul class="liste-kartlari">
+    {% for u in engellenenler %}
+    <li class="kart satir-kart">
+        <div class="kisi">
+            {{ avatar(u, '', 'md') }}
+            <span><strong>{{ u['username'] }}</strong><br><span class="muted kucuk">{{ u['engel_tarihi']|tarih }}</span></span>
+        </div>
+        <form method="post" action="{{ url_for('unblock_user', kullanici_id=u['id']) }}">
+            {{ csrf() }}
+            <button class="btn btn-cerceve" type="submit">{{ t('block.kaldir') }}</button>
+        </form>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<div class="bos-durum"><p>{{ t('block.yok') }}</p></div>
+{% endif %}
+{% endblock %}

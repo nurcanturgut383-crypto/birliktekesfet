@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}{{ yerel(rota.baslik) }} | {{ t('app.ad') }}{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous" defer></script>
+<script src="{{ url_for('static', filename='harita.js') }}" defer></script>
+{% endblock %}
+
+{% block content %}
+<p><a href="{{ url_for('routes') }}">{{ ikon('ok-sol') }} {{ t('routes.geri') }}</a></p>
+
+<section class="sayfa-baslik">
+    <span class="etiket">{{ ikon('pin') }} {{ rota.il }}</span>
+    <h1>{{ yerel(rota.baslik) }}</h1>
+    <p class="muted">{{ yerel(rota.ozet) }}</p>
+    <ul class="bilgi-seridi">
+        <li>{{ ikon('clock') }} <strong>{{ t('routes.sure') }}:</strong> {{ yerel(rota.sure) }}</li>
+        <li>{{ ikon('gunes') }} <strong>{{ t('routes.sezon') }}:</strong> {{ yerel(rota.sezon) }}</li>
+        <li>{{ ikon('rota') }} <strong>{{ rota.duraklar|length }}</strong> {{ t('routes.durak') }}</li>
+    </ul>
+</section>
+
+{% set noktalar = [] %}
+{% for durak in rota.duraklar %}
+    {% if durak.enlem is not none %}
+        {% set _ = noktalar.append({'ad': yerel(durak.ad), 'enlem': durak.enlem, 'boylam': durak.boylam, 'no': loop.index}) %}
+    {% endif %}
+{% endfor %}
+<section class="kart harita-kutu" aria-label="{{ t('routes.harita_baslik') }}">
+    <h2>{{ ikon('map') }} {{ t('routes.harita_baslik') }}</h2>
+    {% if noktalar %}
+        <div id="rota-harita" class="harita" role="img" aria-label="{{ t('routes.harita_baslik') }}"
+             data-noktalar='{{ noktalar|tojson }}'></div>
+        <p class="muted kucuk">{{ t('routes.harita_not') }}</p>
+    {% else %}
+        <p class="muted">{{ t('routes.harita_yok') }}</p>
+    {% endif %}
+</section>
+
+<ol class="duraklar">
+    {% for durak in rota.duraklar %}
+    <li class="kart durak">
+        <span class="adim-no">{{ loop.index }}</span>
+        <div>
+            <h3>{{ yerel(durak.ad) }}</h3>
+            <p>{{ yerel(durak.aciklama) }}</p>
+            <a href="{{ durak.harita }}" target="_blank" rel="noopener noreferrer">{{ ikon('map') }} {{ t('routes.haritada_ac') }}</a>
+        </div>
+    </li>
+    {% endfor %}
+</ol>
+
+<section class="kart vurgu">
+    <h2>{{ t('routes.birlikte_baslik', sehir=rota.il) }}</h2>
+    <p>{{ t('routes.birlikte_metin') }}</p>
+    {% if g.user %}
+        <a class="btn" href="{{ url_for('trips', sehir=rota.il) }}#yeni-ilan">{{ t('routes.ilan_ac') }}</a>
+        <a class="btn btn-cerceve" href="{{ url_for('trips', sehir=rota.il) }}">{{ t('routes.ilanlari_gor') }}</a>
+    {% else %}
+        <a class="btn" href="{{ url_for('register') }}">{{ t('home.basla') }}</a>
+    {% endif %}
+    <p class="muted kucuk">{{ ikon('shield') }} {{ t('routes.halka_acik') }}</p>
+</section>
+{% endblock %}

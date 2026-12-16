@@ -1,0 +1,24 @@
+{% from "_makrolar.html" import avatar, yildizlar with context %}
+<section class="kart">
+    <h3>{{ t('review.yorumlar') }}</h3>
+    {% if yorumlar %}
+        <ul class="yorum-liste">
+            {% for y in yorumlar %}
+            <li class="yorum">
+                <a href="{{ url_for('user_profile', kullanici_id=y['reviewer_id']) }}">{{ avatar(y, 'reviewer_', 'sm') }}</a>
+                <div>
+                    <p class="yorum-ust">
+                        <a href="{{ url_for('user_profile', kullanici_id=y['reviewer_id']) }}"><strong>{{ y['reviewer_username'] }}</strong></a>
+                        {{ yildizlar(y['rating']) }}
+                        <span class="etiket etiket-ikincil">{{ t('review.rolu_' ~ y['reviewee_role']) }}</span>
+                        <span class="muted kucuk">{{ y['created_at']|tarih }}</span>
+                    </p>
+                    {% if y['comment'] %}<p>{{ y['comment'] }}</p>{% endif %}
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="muted">{{ t('review.yorum_yok') }}</p>
+    {% endif %}
+</section>

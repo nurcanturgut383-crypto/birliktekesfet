@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "_makrolar.html" import csrf with context %}
+{% block title %}{{ t('hesap.baslik') }} | {{ t('app.ad') }}{% endblock %}
+
+{% block content %}
+<section class="sayfa-baslik">
+    <h1>{{ t('hesap.baslik') }}</h1>
+    <p class="muted">{{ t('hesap.alt') }} <a href="{{ url_for('privacy') }}">{{ t('footer.gizlilik') }}</a></p>
+</section>
+
+<section class="kart">
+    <h2>{{ t('hesap.veri_baslik') }}</h2>
+    <p>{{ t('hesap.veri_metin') }}</p>
+    <form method="post" action="{{ url_for('export_data') }}">
+        {{ csrf() }}
+        <button type="submit" class="btn">{{ t('hesap.veri_indir') }}</button>
+    </form>
+</section>
+
+<section class="kart uyari-kart">
+    <h2>{{ t('hesap.sil_baslik') }}</h2>
+    <p>{{ t('hesap.sil_uyari') }}</p>
+
+    <form method="post" action="{{ url_for('delete_account') }}" data-onay="{{ t('hesap.sil_son_onay') }}">
+        {{ csrf() }}
+
+        <label for="password">{{ t('hesap.sifre') }}</label>
+        <input id="password" name="password" type="password" required maxlength="128"
+               autocomplete="current-password">
+
+        <label class="onay-kutusu">
+            <input type="checkbox" name="onay" required>
+            <span>{{ t('hesap.onay') }}</span>
+        </label>
+
+        <button type="submit" class="btn btn-tehlike">{{ t('hesap.sil_buton') }}</button>
+    </form>
+</section>
+{% endblock %}

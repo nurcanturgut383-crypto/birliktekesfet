@@ -1,0 +1,5 @@
+Flask>=3.0
+Flask-WTF>=1.2
+Pillow>=10.0
+# Yuz kontrolu icin (4.x surumu yuz bulucu dosyalarini icerir)
+opencv-python-headless>=4.9,<5

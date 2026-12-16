@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ kod }} | {{ t('app.ad') }}{% endblock %}
+
+{% block content %}
+<section class="bos-durum hata-sayfasi">
+    <p class="hata-kodu">{{ kod }}</p>
+    <h1>{{ t(mesaj_anahtari) }}</h1>
+    <a class="btn" href="{{ url_for('home') }}">{{ t('err.ana_sayfa') }}</a>
+</section>
+{% endblock %}

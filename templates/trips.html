@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+{% from "_makrolar.html" import csrf, avatar, rozetler, puan, durum, rol with context %}
+{% block title %}{{ t('trips.baslik') }} | {{ t('app.ad') }}{% endblock %}
+
+{% block content %}
+<section class="sayfa-baslik">
+    <h1>{{ t('trips.baslik') }}</h1>
+    <p class="muted">{{ t('trips.alt') }}</p>
+</section>
+
+<section class="kart" id="yeni-ilan">
+    <h2>{{ ikon('ucak') }} {{ t('trips.yeni') }}</h2>
+    <p class="muted">{{ t('trips.yeni_aciklama') }}</p>
+    <form method="post" class="form-izgara">
+        {{ csrf() }}
+        <div>
+            <label for="destination">{{ t('trips.sehir') }}</label>
+            <select id="destination" name="destination" required>
+                <option value="">{{ t('trips.sehir_sec') }}</option>
+                {% for il in iller %}
+                    <option value="{{ il }}" {{ 'selected' if il == onerilen_sehir }}>{{ il }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label for="travel_date">{{ t('trips.tarih') }}</label>
+            <input id="travel_date" name="travel_date" type="date" required min="{{ bugun }}">
+        </div>
+        <div class="tam-satir">
+            <label for="description">{{ t('trips.aciklama') }}</label>
+            <textarea id="description" name="description" rows="3" maxlength="500"
+                      placeholder="{{ t('trips.aciklama_ornek') }}" data-sayac="ilan-sayac"></textarea>
+            <small class="ipucu"><span id="ilan-sayac">0</span>/500 · {{ ikon('shield') }} {{ t('trips.halka_acik_not') }}</small>
+        </div>
+        <div class="tam-satir">
+            <button class="btn" type="submit">{{ t('trips.olustur') }}</button>
+        </div>
+    </form>
+</section>
+
+<section class="bolum">
+    <h2>{{ t('trips.acik_ilanlar') }}</h2>
+
+    <form method="get" class="filtre-formu" role="search">
+        <div class="filtre-izgara">
+            <div class="tam-satir">
+                <label for="arama">{{ t('trips.ara') }}</label>
+                <input id="arama" name="q" type="search" maxlength="60" value="{{ filtre.q }}"
+                       placeholder="{{ t('trips.ara_ornek') }}">
+            </div>
+            <div>
+                <label for="sehir-filtre">{{ t('trips.filtre') }}</label>
+                <select id="sehir-filtre" name="sehir">
+                    <option value="">{{ t('trips.tum_sehirler') }}</option>
+                    {% for il in iller %}
+                        <option value="{{ il }}" {{ 'selected' if il == filtre.sehir }}>{{ il }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label for="baslangic">{{ t('trips.tarih_baslangic') }}</label>
+                <input id="baslangic" name="baslangic" type="date" min="{{ bugun }}" value="{{ filtre.baslangic }}">
+            </div>
+            <div>
+                <label for="bitis">{{ t('trips.tarih_bitis') }}</label>
+                <input id="bitis" name="bitis" type="date" min="{{ bugun }}" value="{{ filtre.bitis }}">
+            </div>
+            <div>
+                <label for="siralama">{{ t('trips.siralama') }}</label>
+                <select id="siralama" name="siralama">
+                    <option value="sehrim" {{ 'selected' if filtre.siralama == 'sehrim' }}>{{ t('trips.sira_sehrim') }}</option>
+                    <option value="yakin" {{ 'selected' if filtre.siralama == 'yakin' }}>{{ t('trips.sira_yakin') }}</option>
+                    <option value="uzak" {{ 'selected' if filtre.siralama == 'uzak' }}>{{ t('trips.sira_uzak') }}</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="filtre-secenekler">
+            <label class="onay-kutusu">
+                <input type="checkbox" name="dogrulanmis" {{ 'checked' if filtre.dogrulanmis }}>
+                <span>{{ t('trips.sadece_dogrulanmis') }}</span>
+            </label>
+            <label class="onay-kutusu">
+                <input type="checkbox" name="yeni" {{ 'checked' if filtre.yeni }}>
+                <span>{{ t('trips.sadece_yeni') }}</span>
+            </label>
+        </div>
+
+        <div class="filtre-satiri">
+            <button class="btn" type="submit">{{ ikon('search') }} {{ t('trips.filtrele') }}</button>
+            {% if g.user['city'] %}
+                <a class="btn btn-cerceve" href="{{ url_for('trips', sehir=g.user['city']) }}">{{ ikon('home') }} {{ t('trips.sehrim') }}</a>
+            {% endif %}
+            {% if filtre_aktif %}<a href="{{ url_for('trips') }}">{{ t('trips.filtre_temizle') }}</a>{% endif %}
+        </div>
+    </form>
+
+    <p class="muted kucuk" role="status">
+        {{ t('trips.sonuc', sayi=toplam) }}
+        {% if toplam > en_fazla_ilan %}· {{ t('trips.sonuc_kirpildi', sayi=en_fazla_ilan) }}{% endif %}
+    </p>
+
+    {% if not g.user['city'] %}
+        <p class="muted kucuk">{{ ikon('bulb') }} {{ t('trips.sehir_ipucu') }} <a href="{{ url_for('edit_profile') }}">{{ t('profile.duzenle') }}</a></p>
+    {% endif %}
+
+    {% if acik_ilanlar %}
+    <div class="kart-izgara">
+        {% for trip in acik_ilanlar %}
+        <article class="kart ilan">
+            <header class="ilan-ust">
+                <a class="kisi" href="{{ url_for('user_profile', kullanici_id=trip['o_id']) }}">
+                    {{ avatar(trip, 'o_', 'md') }}
+                    <span>
+                        <strong>{{ trip['o_username'] }}</strong>
+                        {{ puan(trip, 'o_') }}
+                    </span>
+                </a>
+                {{ rol('gezgin') }}
+            </header>
+            {{ rozetler(trip, 'o_') }}
+
+            <h3>{{ ikon('pin') }} {{ trip['destination'] }}</h3>
+            <p>{{ ikon('calendar') }} {{ trip['travel_date']|tarih }}</p>
+            {% if g.user['city'] == trip['destination'] %}
+                <p><span class="etiket">{{ ikon('home') }} {{ t('trips.senin_sehrin') }}</span></p>
+            {% endif %}
+            {% if trip['description'] %}<p>{{ trip['description'] }}</p>{% endif %}
+            {% if trip['o_interests'] %}
+                <ul class="cip-liste">
+                    {% for x in trip['o_interests']|liste %}<li>{{ x }}</li>{% endfor %}
+                </ul>
+            {% endif %}
+
+            <footer class="ilan-alt">
+                {% if not trip['application_status'] %}
+                    <form method="post" action="{{ url_for('apply_trip', trip_id=trip['id']) }}">
+                        {{ csrf() }}
+                        <label for="note-{{ trip['id'] }}" class="gizli-etiket">{{ t('trips.not') }}</label>
+                        <textarea id="note-{{ trip['id'] }}" name="note" rows="2" maxlength="300"
+                                  placeholder="{{ t('trips.not_ornek') }}"></textarea>
+                        <button class="btn" type="submit">{{ t('trips.basvur') }}</button>
+                    </form>
+                {% else %}
+                    <p>{{ durum(trip['application_status']) }}</p>
+                    {% if trip['application_status'] in ('accepted', 'completed') %}
+                        <a class="btn" href="{{ url_for('messages', application_id=trip['application_id']) }}">{{ ikon('message') }} {{ t('chat.mesajlas') }}</a>
+                    {% endif %}
+                {% endif %}
+            </footer>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+        <div class="bos-durum">
+            {% if filtre_aktif %}
+                <p>{{ t('trips.filtre_sonuc_yok') }}</p>
+                <p class="muted"><a href="{{ url_for('trips') }}">{{ t('trips.filtre_temizle') }}</a></p>
+            {% else %}
+                <p>{{ t('trips.ilan_yok') }}</p>
+                <p class="muted">{{ t('trips.ilan_yok_ipucu') }}</p>
+            {% endif %}
+        </div>
+    {% endif %}
+</section>
+
+<section class="bolum">
+    <h2>{{ t('trips.benim') }}</h2>
+    {% if benim_ilanlarim %}
+        <ul class="liste-kartlari">
+            {% for trip in benim_ilanlarim %}
+            <li class="kart satir-kart">
+                <div>
+                    <strong>{{ ikon('pin') }} {{ trip['destination'] }}</strong> · {{ ikon('calendar') }} {{ trip['travel_date']|tarih }}
+                    {% if trip['description'] %}<p class="muted">{{ trip['description'] }}</p>{% endif %}
+                    <p class="kucuk">
+                        {{ t('trips.bekleyen') }}: <strong>{{ trip['bekleyen'] }}</strong> ·
+                        {{ t('trips.kabul_edilen') }}: <strong>{{ trip['kabul'] }}</strong>
+                    </p>
+                </div>
+                <div class="eylem-satiri">
+                    <a class="btn btn-cerceve" href="{{ url_for('applications') }}">{{ t('nav.gelen') }}</a>
+                    {% if not trip['kabul'] %}
+                    <a class="btn btn-cerceve" href="{{ url_for('edit_trip', trip_id=trip['id']) }}">{{ t('trips.duzenle') }}</a>
+                    <form method="post" action="{{ url_for('delete_trip', trip_id=trip['id']) }}" data-onay="{{ t('trips.sil_onay') }}">
+                        {{ csrf() }}
+                        <button class="btn btn-tehlike" type="submit">{{ t('common.sil') }}</button>
+                    </form>
+                    {% endif %}
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="muted">{{ t('trips.benim_yok') }}</p>
+    {% endif %}
+</section>
+{% endblock %}

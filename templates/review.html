@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "_makrolar.html" import csrf, avatar with context %}
+{% block title %}{{ t('review.baslik') }} | {{ t('app.ad') }}{% endblock %}
+
+{% block content %}
+<section class="form-kart">
+    <h1>{{ ikon('yildiz') }} {{ t('review.baslik') }}</h1>
+    <p class="kisi">
+        {{ avatar(diger, '', 'md') }}
+        <span><strong>{{ diger['username'] }}</strong><br>
+        <span class="muted kucuk">{{ t('review.rolu_' ~ hedef_rol) }} · {{ ikon('pin') }} {{ application['destination'] }} · {{ application['travel_date']|tarih }}</span></span>
+    </p>
+
+    <form method="post">
+        {{ csrf() }}
+
+        <fieldset class="yildiz-alani">
+            <legend>{{ t('review.puan') }}</legend>
+            <div class="yildiz-sec">
+                {% for i in [5, 4, 3, 2, 1] %}
+                    <input type="radio" id="y{{ i }}" name="rating" value="{{ i }}" {{ 'checked' if puan == i }} required>
+                    <label for="y{{ i }}" title="{{ i }}/5">★<span class="gizli-etiket">{{ i }}</span></label>
+                {% endfor %}
+            </div>
+        </fieldset>
+
+        <label for="comment">{{ t('review.yorum') }}</label>
+        <textarea id="comment" name="comment" rows="4" maxlength="500" data-sayac="yorum-sayac"
+                  placeholder="{{ t('review.yorum_ornek') }}">{{ yorum }}</textarea>
+        <small class="ipucu"><span id="yorum-sayac">0</span>/500 · {{ t('profile.filtre_not') }}</small>
+
+        <div class="eylem-satiri">
+            <button class="btn" type="submit">{{ t('review.gonder') }}</button>
+            <a class="btn btn-cerceve" href="{{ url_for('chats') }}">{{ t('common.vazgec') }}</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

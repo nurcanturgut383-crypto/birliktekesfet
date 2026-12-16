@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "_makrolar.html" import csrf with context %}
+{% block title %}{{ t('trips.duzenle_baslik') }} | {{ t('app.ad') }}{% endblock %}
+
+{% block content %}
+<section class="kart form-kart">
+    <h1>{{ ikon('ucak') }} {{ t('trips.duzenle_baslik') }}</h1>
+    <p class="muted">{{ t('trips.duzenle_alt') }}</p>
+    <form method="post" class="form-izgara">
+        {{ csrf() }}
+        <div>
+            <label for="destination">{{ t('trips.sehir') }}</label>
+            <select id="destination" name="destination" required>
+                <option value="">{{ t('trips.sehir_sec') }}</option>
+                {% for il in iller %}
+                    <option value="{{ il }}" {{ 'selected' if il == ilan['destination'] }}>{{ il }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label for="travel_date">{{ t('trips.tarih') }}</label>
+            <input id="travel_date" name="travel_date" type="date" required min="{{ bugun }}"
+                   value="{{ ilan['travel_date'] }}">
+        </div>
+        <div class="tam-satir">
+            <label for="description">{{ t('trips.aciklama') }}</label>
+            <textarea id="description" name="description" rows="3" maxlength="500"
+                      placeholder="{{ t('trips.aciklama_ornek') }}" data-sayac="ilan-sayac">{{ ilan['description'] or '' }}</textarea>
+            <small class="ipucu"><span id="ilan-sayac">0</span>/500 · {{ ikon('shield') }} {{ t('trips.halka_acik_not') }}</small>
+        </div>
+        <div class="tam-satir eylem-satiri">
+            <button class="btn" type="submit">{{ t('trips.kaydet') }}</button>
+            <a class="btn btn-cerceve" href="{{ url_for('trips') }}">{{ t('common.vazgec') }}</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "_makrolar.html" import durum with context %}
+{% block title %}{{ t('chat.baslik') }} | {{ t('app.ad') }}{% endblock %}
+
+{% block content %}
+<section class="sayfa-baslik">
+    <h1>{{ t('chat.baslik') }}</h1>
+    <p class="muted">{{ t('chat.alt') }}</p>
+</section>
+
+{% if sohbetler %}
+<ul class="liste-kartlari">
+    {% for s in sohbetler %}
+    <li>
+        <a class="kart satir-kart baglanti-kart" href="{{ url_for('messages', application_id=s['id']) }}">
+            <div class="kisi">
+                {% if s['diger_foto'] %}
+                    <img class="avatar avatar-md" src="{{ url_for('static', filename='uploads/profil/' ~ s['diger_foto']) }}" alt="" loading="lazy" width="96" height="96">
+                {% else %}
+                    <span class="avatar avatar-md avatar-bos" aria-hidden="true">{{ s['diger_ad'][:1]|upper }}</span>
+                {% endif %}
+                <span>
+                    <strong>{{ s['diger_ad'] }}</strong><br>
+                    <span class="muted kucuk">{{ ikon('pin') }} {{ s['destination'] }} · {{ s['travel_date']|tarih }}</span>
+                    {% if s['son_mesaj'] %}<br><span class="muted kucuk">{{ s['son_mesaj'][:70] }}{% if s['son_mesaj']|length > 70 %}…{% endif %}</span>{% endif %}
+                </span>
+            </div>
+            {{ durum(s['status']) }}
+        </a>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<div class="bos-durum">
+    <p>{{ t('chat.yok') }}</p>
+    <p class="muted">{{ t('chat.yok_ipucu') }}</p>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,55 @@
+{# Ortak parcalar: avatar, rozetler, puan, csrf #}
+
+{% macro csrf() -%}
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{%- endmacro %}
+
+{% macro avatar(row, p='', boyut='md') -%}
+  {% set foto = row[p ~ 'photo'] %}
+  {% set ad = row[p ~ 'username'] %}
+  {% if foto %}
+    <img class="avatar avatar-{{ boyut }}"
+         src="{{ url_for('static', filename='uploads/profil/' ~ foto) }}"
+         alt="{{ ad }}" loading="lazy" width="96" height="96">
+  {% else %}
+    <span class="avatar avatar-{{ boyut }} avatar-bos" aria-hidden="true">{{ ad[:1]|upper }}</span>
+  {% endif %}
+{%- endmacro %}
+
+{% macro rozetler(row, p='') -%}
+  {% set e = row[p ~ 'email_verified'] %}
+  {% set ph = row[p ~ 'phone_verified'] %}
+  {% set tc = row[p ~ 'tc_verified'] %}
+  {% set foto = row[p ~ 'photo'] %}
+  <span class="rozetler">
+    {% if e and ph and tc and foto %}
+      <span class="rozet rozet-tam" title="{{ t('rozet.tam_aciklama') }}">{{ ikon('check') }} {{ t('rozet.tam') }}</span>
+    {% else %}
+      <span class="rozet {{ 'ok' if e else 'yok' }}" title="{{ t('rozet.eposta') }}">{{ ikon('mail') }} {{ t('rozet.eposta') }}</span>
+      <span class="rozet {{ 'ok' if ph else 'yok' }}" title="{{ t('rozet.telefon') }}">{{ ikon('phone') }} {{ t('rozet.telefon') }}</span>
+      <span class="rozet {{ 'ok' if tc else 'yok' }}" title="{{ t('rozet.kimlik') }}">{{ ikon('id') }} {{ t('rozet.kimlik') }}</span>
+    {% endif %}
+  </span>
+{%- endmacro %}
+
+{% macro puan(row, p='') -%}
+  {% set ort = row[p ~ 'avg_rating'] %}
+  {% set adet = row[p ~ 'review_count'] %}
+  {% if adet %}
+    <span class="puan" title="{{ t('review.ortalama') }}">★ {{ ort }} <small>({{ adet }})</small></span>
+  {% else %}
+    <span class="puan puan-yok">{{ t('review.henuz_yok') }}</span>
+  {% endif %}
+{%- endmacro %}
+
+{% macro yildizlar(n) -%}
+  <span class="yildizlar" aria-label="{{ n }}/5">{% for i in range(1, 6) %}<span class="{{ 'dolu' if i <= n else 'bos' }}">★</span>{% endfor %}</span>
+{%- endmacro %}
+
+{% macro durum(d) -%}
+  <span class="durum durum-{{ d }}">{{ t('durum.' ~ d) }}</span>
+{%- endmacro %}
+
+{% macro rol(r) -%}
+  <span class="rol rol-{{ r }}">{{ t('rol.' ~ r) }}</span>
+{%- endmacro %}

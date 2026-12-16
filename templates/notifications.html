@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ t('nav.bildirimler') }} | {{ t('app.ad') }}{% endblock %}
+
+{% block content %}
+<section class="sayfa-baslik">
+    <h1>{{ ikon('bell') }} {{ t('nav.bildirimler') }}</h1>
+</section>
+
+{% if bildirimler %}
+<ul class="liste-kartlari">
+    {% for b in bildirimler %}
+    <li>
+        <a class="kart satir-kart baglanti-kart {{ 'yeni' if not b['okundu'] }}"
+           href="{{ b['baglanti'] or url_for('notifications') }}">
+            <span>{{ bildirim_metni(b) }}</span>
+            <span class="muted kucuk">{{ b['created_at']|tarih }}</span>
+        </a>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<div class="bos-durum"><p>{{ t('notif.yok') }}</p></div>
+{% endif %}
+{% endblock %}
