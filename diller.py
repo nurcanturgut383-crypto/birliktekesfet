@@ -69,8 +69,8 @@ TR = {
 
     # --- Ana sayfa ---
     "home.etiket": "Yerel insanlarla şehir keşfi",
-    "home.baslik": "Yeni şehirler, yeni insanlar, ortak keşifler.",
-    "home.alt": "Gideceğin şehirde yaşayan biriyle tanış, o şehri onun gözünden keşfet. Ya da yaşadığın şehri gezginlere tanıt.",
+    "home.baslik": "Şehri, onu en iyi bilenle keşfet.",
+    "home.alt": "Gideceğin şehirde yaşayan biriyle tanış. Ya da yaşadığın şehri gezginlere tanıt.",
     "home.ilanlara_git": "Seyahat ilanlarına git",
     "home.basla": "Hemen başla",
     "home.rotalari_gor": "Gezi rotalarını gör",
@@ -541,8 +541,8 @@ EN = {
 
     # --- Home ---
     "home.etiket": "Explore cities with locals",
-    "home.baslik": "New cities, new people, shared discoveries.",
-    "home.alt": "Meet someone who lives in the city you're visiting and see it through their eyes. Or show travellers around the city you live in.",
+    "home.baslik": "Discover the city with the person who knows it best.",
+    "home.alt": "Meet someone who lives in the city you're visiting. Or show travellers around the city you live in.",
     "home.ilanlara_git": "Go to trip requests",
     "home.basla": "Get started",
     "home.rotalari_gor": "See travel routes",

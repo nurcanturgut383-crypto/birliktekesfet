@@ -21,7 +21,7 @@
         var dugme = document.querySelector("[data-tema-degistir]");
         if (dugme) { dugme.setAttribute("aria-pressed", tema === "dark" ? "true" : "false"); }
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) { meta.setAttribute("content", tema === "dark" ? "#071a1d" : "#0a7e8c"); }
+        if (meta) { meta.setAttribute("content", tema === "dark" ? "#2B1A14" : "#FBF4EC"); }
     }
 
     var tercih = kayitli();

@@ -23,7 +23,7 @@ from werkzeug.security import generate_password_hash
 import app as uygulama
 
 SIFRE = "Demo1234"
-RENKLER = [(10, 126, 140), (217, 119, 6), (124, 58, 237), (22, 163, 74)]
+RENKLER = [(184, 66, 26), (138, 47, 15), (107, 85, 72), (122, 75, 20)]
 
 
 def avatar_olustur(harf, renk):

@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0a7e8c">
+    <meta name="theme-color" content="#FBF4EC">
     <title>{% block title %}{{ t('app.ad') }}{% endblock %}</title>
     <script src="{{ url_for('static', filename='tema.js') }}"></script>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
@@ -16,8 +16,8 @@
 <header class="ust">
     <div class="kap ust-ic">
         <a class="logo" href="{{ url_for('home') }}">
-            <span class="logo-isaret">{{ ikon('logo') }}</span>
-            <span>{{ t('app.ad') }}</span>
+            <span class="logo-muhur" aria-hidden="true">KB</span>
+            <span class="logo-yazi"><span class="logo-bir">Birlikte</span> <span class="logo-kes">Keşfet</span></span>
         </a>
 
         <input type="checkbox" id="menu-ac" class="gizli-kutu">
@@ -89,8 +89,8 @@
     <div class="kap alt-ic">
         <div class="alt-marka">
             <a class="logo" href="{{ url_for('home') }}">
-                <span class="logo-isaret">{{ ikon('logo') }}</span>
-                <span>{{ t('app.ad') }}</span>
+                <span class="logo-muhur" aria-hidden="true">KB</span>
+                <span class="logo-yazi"><span class="logo-bir">Birlikte</span> <span class="logo-kes">Keşfet</span></span>
             </a>
             <p>{{ t('footer.proje') }}</p>
         </div>
